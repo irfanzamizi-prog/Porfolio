@@ -1,0 +1,1069 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Irfan Muhaimin — Developer Portfolio</title>
+  <meta name="description" content="Personal portfolio of Irfan Muhaimin, Computer Science diploma student at KPMIM, developer, and cybersecurity & AI enthusiast." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            serif: ['Instrument Serif', 'Georgia', 'serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    :root {
+      --bg: #09090b;
+      --surface: #121216;
+      --surface-elevated: #18181d;
+      --border: #27272a;
+      --text: #fafafa;
+      --muted: #a1a1aa;
+      --accent: #10b981;
+      --accent-soft: rgba(16, 185, 129, 0.14);
+      --accent-border: rgba(16, 185, 129, 0.35);
+    }
+
+    html.light {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --surface-elevated: #f1f5f9;
+      --border: #e2e8f0;
+      --text: #0f172a;
+      --muted: #475569;
+      --accent: #059669;
+      --accent-soft: rgba(5, 150, 105, 0.10);
+      --accent-border: rgba(5, 150, 105, 0.30);
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--bg);
+      color: var(--text);
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: 'Inter', system-ui, sans-serif;
+      overflow-x: hidden;
+    }
+
+    .bg-dot-grid {
+      background-image: radial-gradient(rgba(161, 161, 170, 0.18) 1px, transparent 1px);
+      background-size: 24px 24px;
+      mask-image: radial-gradient(ellipse 70% 60% at 50% 25%, #000 35%, transparent 100%);
+      -webkit-mask-image: radial-gradient(ellipse 70% 60% at 50% 25%, #000 35%, transparent 100%);
+    }
+
+    .spotlight-card {
+      position: relative;
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .spotlight-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      padding: 1px;
+      background: radial-gradient(360px circle at var(--mouse-x, -300px) var(--mouse-y, -300px), var(--accent), transparent 65%);
+      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.25s ease;
+    }
+
+    .spotlight-card:hover::before {
+      opacity: 1;
+    }
+
+    .spotlight-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--accent-border);
+    }
+
+    /* 3D Flip Pass Card */
+    .flip-perspective {
+      perspective: 1200px;
+    }
+
+    .flip-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+      transform-style: preserve-3d;
+    }
+
+    .flip-inner.is-flipped {
+      transform: rotateY(180deg);
+    }
+
+    .flip-face {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+    }
+
+    .flip-back {
+      transform: rotateY(180deg);
+    }
+
+    /* Tear-off Stub Effect */
+    .stub-torn {
+      transform: translateX(18px) rotate(3deg);
+      opacity: 0.72;
+      border-style: dashed;
+    }
+
+    /* Preloader */
+    #preloader {
+      transition: opacity 0.55s ease, transform 0.55s ease;
+    }
+    #preloader.hidden-loader {
+      opacity: 0;
+      transform: translateY(-24px);
+      pointer-events: none;
+    }
+
+    @keyframes slowSpin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    .spin-slow {
+      animation: slowSpin 14s linear infinite;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .spin-slow, .animate-ping, .animate-pulse {
+        animation: none !important;
+      }
+      html { scroll-behavior: auto; }
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-emerald-500/30 selection:text-emerald-200">
+
+  <!-- 3-Second Editorial Preloader -->
+  <div id="preloader" class="fixed inset-0 z-[100] flex flex-col justify-between bg-[#09090b] text-zinc-100 p-6 md:p-10">
+    <div class="flex items-center justify-between font-mono text-xs uppercase tracking-widest text-zinc-400">
+      <span>irfan.dev // portfolio</span>
+      <button id="skip-preloader" class="px-3 py-1.5 rounded-full border border-zinc-700 hover:border-emerald-400 hover:text-emerald-400 transition-colors cursor-pointer">
+        SKIP →
+      </button>
+    </div>
+
+    <div class="max-w-xl mx-auto w-full text-center space-y-6">
+      <div class="relative mx-auto w-20 h-20 flex items-center justify-center">
+        <div class="absolute inset-0 rounded-full border border-dashed border-emerald-500/50 spin-slow"></div>
+        <div class="w-14 h-14 rounded-full bg-zinc-900 border border-zinc-700 flex items-center justify-center font-serif italic text-2xl text-emerald-400">
+          IM
+        </div>
+      </div>
+      <div class="space-y-2">
+        <p id="preloader-word" class="font-serif italic text-4xl md:text-5xl text-white">Build</p>
+        <p id="preloader-log" class="font-mono text-xs text-zinc-400">initializing portfolio.env...</p>
+      </div>
+      <div class="w-full h-[2px] bg-zinc-800 rounded-full overflow-hidden">
+        <div id="preloader-bar" class="h-full bg-emerald-400 transition-all duration-150 ease-out" style="width: 0%;"></div>
+      </div>
+    </div>
+
+    <div class="flex items-end justify-between font-mono text-xs text-zinc-400">
+      <span>KUANTAN, PAHANG, MY</span>
+      <span id="preloader-counter" class="text-2xl md:text-3xl font-semibold text-white">000</span>
+    </div>
+  </div>
+
+  <!-- Navbar -->
+  <header class="sticky top-0 z-50 backdrop-blur-md border-b" style="background-color: color-mix(in srgb, var(--bg) 82%, transparent); border-color: var(--border);">
+    <nav class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
+      <a href="#top" class="flex items-center gap-2.5 group">
+        <span class="w-8 h-8 rounded-lg flex items-center justify-center font-serif italic text-lg border" style="background-color: var(--surface); border-color: var(--border); color: var(--accent);">IM</span>
+        <span class="font-mono text-sm font-medium tracking-tight hidden sm:inline">irfan<span style="color: var(--accent);">.dev</span></span>
+      </a>
+
+      <div class="hidden md:flex items-center gap-1 p-1 rounded-full border text-xs font-mono" style="background-color: var(--surface); border-color: var(--border);">
+        <a href="#about" class="px-3.5 py-1.5 rounded-full hover:text-emerald-400 transition-colors">About</a>
+        <a href="#projects" class="px-3.5 py-1.5 rounded-full hover:text-emerald-400 transition-colors">Projects</a>
+        <a href="#skills" class="px-3.5 py-1.5 rounded-full hover:text-emerald-400 transition-colors">Skills</a>
+        <a href="#leadership" class="px-3.5 py-1.5 rounded-full hover:text-emerald-400 transition-colors">Leadership</a>
+        <a href="#contact" class="px-3.5 py-1.5 rounded-full hover:text-emerald-400 transition-colors">Connect</a>
+      </div>
+
+      <div class="flex items-center gap-2">
+        <button id="theme-toggle" aria-label="Toggle Dark and Light theme" class="px-3 py-1.5 rounded-full border font-mono text-xs flex items-center gap-1.5 transition-colors cursor-pointer" style="background-color: var(--surface); border-color: var(--border);">
+          <span id="theme-icon">☀</span>
+          <span id="theme-label" class="hidden sm:inline">Light</span>
+        </button>
+        <a href="#contact" class="px-4 py-1.5 rounded-full text-xs font-medium text-zinc-950 transition-transform active:scale-95" style="background-color: var(--accent);">
+          Say Hi
+        </a>
+      </div>
+    </nav>
+  </header>
+
+  <main id="top" class="relative">
+    <!-- Subtle Dot Grid -->
+    <div class="bg-dot-grid absolute inset-x-0 top-0 h-[560px] pointer-events-none"></div>
+
+    <!-- Hero Section -->
+    <section class="relative max-w-6xl mx-auto px-4 sm:px-6 pt-16 pb-20 md:pt-24 md:pb-28">
+      <div class="grid lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+        <!-- Left Content -->
+        <div class="lg:col-span-7 space-y-6">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full border font-mono text-xs" style="background-color: var(--accent-soft); border-color: var(--accent-border); color: var(--accent);">
+            <span class="relative flex h-2 w-2">
+              <span class="animate-ping absolute inline-flex h-full w-full rounded-full opacity-75" style="background-color: var(--accent);"></span>
+              <span class="relative inline-flex rounded-full h-2 w-2" style="background-color: var(--accent);"></span>
+            </span>
+            <span>Diploma in Computer Science @ KPMIM</span>
+          </div>
+
+          <div class="space-y-3">
+            <h1 class="text-5xl sm:text-6xl md:text-7xl font-serif leading-[1.03] tracking-tight">
+              Irfan Muhaimin
+            </h1>
+            <p class="font-mono text-sm sm:text-base flex items-center gap-2" style="color: var(--accent);">
+              <span>&gt;</span>
+              <span id="cycling-role">Full-Stack Developer</span>
+              <span class="inline-block w-2 h-4 animate-pulse" style="background-color: var(--accent);"></span>
+            </p>
+          </div>
+
+          <p class="text-base sm:text-lg leading-relaxed max-w-xl" style="color: var(--muted);">
+            I build practical applications that make everyday decisions clearer—from identifying suspicious links and QR codes to simplifying campus workflows and student tools.
+          </p>
+
+          <div class="flex flex-wrap items-center gap-3 pt-2">
+            <a href="#projects" class="px-5 py-2.5 rounded-full text-sm font-medium text-zinc-950 transition-transform active:scale-95" style="background-color: var(--accent);">
+              Explore Projects
+            </a>
+            <a href="#contact" class="px-5 py-2.5 rounded-full text-sm font-medium border transition-colors hover:border-emerald-400" style="background-color: var(--surface); border-color: var(--border);">
+              Connect With Me
+            </a>
+          </div>
+
+          <div id="hero-links" class="flex flex-wrap items-center gap-2.5 pt-2"></div>
+        </div>
+
+        <!-- Right Flippable Developer ID Pass -->
+        <div class="lg:col-span-5 flex justify-center lg:justify-end">
+          <div class="w-full max-w-[340px]">
+            <div class="flip-perspective h-[400px] w-full">
+              <div id="id-pass-inner" class="flip-inner cursor-pointer" title="Click to flip Developer ID Pass">
+                <!-- Front Face -->
+                <div class="flip-face rounded-2xl border p-6 flex flex-col justify-between shadow-2xl" style="background-color: var(--surface); border-color: var(--border);">
+                  <div class="flex items-center justify-between font-mono text-[11px] uppercase tracking-wider" style="color: var(--muted);">
+                    <span>DEV PASS // 2026</span>
+                    <span class="px-2 py-0.5 rounded-full border" style="border-color: var(--accent-border); color: var(--accent);">ACTIVE</span>
+                  </div>
+
+                  <div class="space-y-4 my-auto text-center">
+                    <div class="mx-auto w-24 h-24 rounded-2xl border flex items-center justify-center font-serif italic text-4xl" style="background-color: var(--surface-elevated); border-color: var(--accent-border); color: var(--accent);">
+                      IM
+                    </div>
+                    <div>
+                      <h2 class="font-serif text-3xl leading-tight">Irfan Muhaimin</h2>
+                      <p class="font-mono text-xs mt-1" style="color: var(--muted);">Kuantan, Pahang, Malaysia</p>
+                    </div>
+                  </div>
+
+                  <div class="pt-4 border-t flex items-center justify-between font-mono text-[11px]" style="border-color: var(--border); color: var(--muted);">
+                    <span>DCS @ KPMIM</span>
+                    <span style="color: var(--accent);">Click to flip ↻</span>
+                  </div>
+                </div>
+
+                <!-- Back Face -->
+                <div class="flip-face flip-back rounded-2xl border p-6 flex flex-col justify-between shadow-2xl" style="background-color: var(--surface-elevated); border-color: var(--accent-border);">
+                  <div class="flex items-center justify-between font-mono text-[11px] uppercase tracking-wider" style="color: var(--accent);">
+                    <span>PROFILE SPEC</span>
+                    <span>↻ FRONT</span>
+                  </div>
+
+                  <div class="space-y-3 font-mono text-xs my-auto">
+                    <div class="p-3 rounded-xl border" style="background-color: var(--surface); border-color: var(--border);">
+                      <p class="text-[10px] uppercase" style="color: var(--muted);">Focus Areas</p>
+                      <p class="mt-1 font-medium">Full-Stack Web, Cybersecurity, Applied AI &amp; Systems</p>
+                    </div>
+                    <div class="p-3 rounded-xl border" style="background-color: var(--surface); border-color: var(--border);">
+                      <p class="text-[10px] uppercase" style="color: var(--muted);">Student Leadership</p>
+                      <p class="mt-1 font-medium">MPP Spiritual EXCO · KPMIM</p>
+                    </div>
+                    <div class="p-3 rounded-xl border" style="background-color: var(--surface); border-color: var(--border);">
+                      <p class="text-[10px] uppercase" style="color: var(--muted);">Languages</p>
+                      <p class="mt-1 font-medium">Malay &amp; English (Fluent) · FR/JP (Int.) · AR (Basic)</p>
+                    </div>
+                  </div>
+
+                  <p class="font-mono text-[10px] text-center" style="color: var(--muted);">
+                    Open to internships, collaborations &amp; freelance builds
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- About & Direction Section -->
+    <section id="about" class="max-w-6xl mx-auto px-4 sm:px-6 py-16 border-t" style="border-color: var(--border);">
+      <div class="grid md:grid-cols-12 gap-8 items-start">
+        <div class="md:col-span-4 space-y-2">
+          <p class="font-mono text-xs uppercase tracking-widest" style="color: var(--accent);">01 / About</p>
+          <h2 class="font-serif text-4xl">Who I Am</h2>
+        </div>
+        <div class="md:col-span-8 space-y-6">
+          <p class="text-base sm:text-lg leading-relaxed" style="color: var(--muted);">
+            I'm Irfan Muhaimin, a Computer Science diploma student at Kolej Profesional MARA Indera Mahkota (KPMIM) in Kuantan, Pahang. My interests include full-stack development, cybersecurity, machine learning, and mobile applications. I enjoy turning real problems into working prototypes, understanding the logic behind them, and explaining technical ideas in accessible language.
+          </p>
+          <div class="grid sm:grid-cols-3 gap-4">
+            <div class="spotlight-card rounded-xl p-4 space-y-1">
+              <p class="font-mono text-[11px] uppercase" style="color: var(--accent);">Education</p>
+              <p class="font-medium text-sm">Diploma in Computer Science</p>
+              <p class="text-xs" style="color: var(--muted);">KPM Indera Mahkota</p>
+            </div>
+            <div class="spotlight-card rounded-xl p-4 space-y-1">
+              <p class="font-mono text-[11px] uppercase" style="color: var(--accent);">Previous School</p>
+              <p class="font-medium text-sm">MRSM Muadzam Shah</p>
+              <p class="text-xs" style="color: var(--muted);">Pure Science (2020–2024)</p>
+            </div>
+            <div class="spotlight-card rounded-xl p-4 space-y-1">
+              <p class="font-mono text-[11px] uppercase" style="color: var(--accent);">Direction</p>
+              <p class="font-medium text-sm">BSc Computer Science</p>
+              <p class="text-xs" style="color: var(--muted);">Aspiring to pursue further studies &amp; engineering roles</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects" class="max-w-6xl mx-auto px-4 sm:px-6 py-16 border-t" style="border-color: var(--border);">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
+        <div class="space-y-2">
+          <p class="font-mono text-xs uppercase tracking-widest" style="color: var(--accent);">02 / Selected Work</p>
+          <h2 class="font-serif text-4xl">Projects &amp; Case Studies</h2>
+        </div>
+
+        <div id="project-filters" class="flex flex-wrap gap-2 font-mono text-xs">
+          <button data-filter="all" class="filter-btn px-3.5 py-1.5 rounded-full border cursor-pointer transition-colors" style="background-color: var(--accent); color: #09090b; border-color: var(--accent);">All</button>
+          <button data-filter="featured" class="filter-btn px-3.5 py-1.5 rounded-full border cursor-pointer transition-colors" style="background-color: var(--surface); border-color: var(--border);">Web &amp; AI</button>
+          <button data-filter="security" class="filter-btn px-3.5 py-1.5 rounded-full border cursor-pointer transition-colors" style="background-color: var(--surface); border-color: var(--border);">Cybersecurity</button>
+          <button data-filter="academic" class="filter-btn px-3.5 py-1.5 rounded-full border cursor-pointer transition-colors" style="background-color: var(--surface); border-color: var(--border);">Academic &amp; Systems</button>
+        </div>
+      </div>
+
+      <div id="projects-grid" class="grid md:grid-cols-2 gap-6"></div>
+
+      <!-- Compact Other Academic Projects -->
+      <div class="mt-12 rounded-2xl border p-6" style="background-color: var(--surface); border-color: var(--border);">
+        <div class="flex items-center justify-between gap-4 mb-4">
+          <h3 class="font-mono text-xs uppercase tracking-widest" style="color: var(--accent);">Other Academic Projects</h3>
+          <span class="font-mono text-[11px]" style="color: var(--muted);">Coursework &amp; Prototypes</span>
+        </div>
+        <div id="other-projects-list" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-3"></div>
+      </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills" class="max-w-6xl mx-auto px-4 sm:px-6 py-16 border-t" style="border-color: var(--border);">
+      <div class="space-y-2 mb-10">
+        <p class="font-mono text-xs uppercase tracking-widest" style="color: var(--accent);">03 / Technical Stack</p>
+        <h2 class="font-serif text-4xl">Skills &amp; Current Learning</h2>
+        <p class="text-sm max-w-2xl" style="color: var(--muted);">
+          Organized by hands-on project experience and active exploration—no arbitrary percentage bars.
+        </p>
+      </div>
+      <div id="skills-grid" class="grid md:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+    </section>
+
+    <!-- Leadership, Experience & Beyond Code -->
+    <section id="leadership" class="max-w-6xl mx-auto px-4 sm:px-6 py-16 border-t" style="border-color: var(--border);">
+      <div class="grid lg:grid-cols-12 gap-10">
+        <div class="lg:col-span-7 space-y-6">
+          <div class="space-y-2">
+            <p class="font-mono text-xs uppercase tracking-widest" style="color: var(--accent);">04 / Leadership &amp; Experience</p>
+            <h2 class="font-serif text-4xl">Campus &amp; Community</h2>
+          </div>
+          <div id="leadership-list" class="space-y-4"></div>
+        </div>
+
+        <div class="lg:col-span-5 space-y-6">
+          <div class="space-y-2">
+            <p class="font-mono text-xs uppercase tracking-widest" style="color: var(--accent);">05 / Beyond Code</p>
+            <h2 class="font-serif text-4xl">Communication &amp; Notes</h2>
+          </div>
+          <div id="beyond-code-list" class="space-y-4"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Connect & Message Section -->
+    <section id="contact" class="max-w-6xl mx-auto px-4 sm:px-6 py-16 border-t" style="border-color: var(--border);">
+      <div class="space-y-2 mb-10">
+        <p class="font-mono text-xs uppercase tracking-widest" style="color: var(--accent);">06 / Connect</p>
+        <h2 class="font-serif text-4xl sm:text-5xl">Let's build something useful together.</h2>
+      </div>
+
+      <div class="grid lg:grid-cols-12 gap-8 items-start">
+        <!-- Left: Tear-Off Pass & Links -->
+        <div class="lg:col-span-5 space-y-6">
+          <div class="rounded-2xl border overflow-hidden" style="background-color: var(--surface); border-color: var(--border);">
+            <div class="p-6 space-y-4">
+              <div class="flex items-center justify-between font-mono text-[11px] uppercase" style="color: var(--accent);">
+                <span>INQUIRY PASS</span>
+                <span>KPMIM · MY</span>
+              </div>
+              <p class="text-sm leading-relaxed" style="color: var(--muted);">
+                Available for freelance web builds, software collaborations, internship conversations, and campus tech initiatives.
+              </p>
+              <div id="contact-links" class="flex flex-wrap gap-2 pt-1"></div>
+            </div>
+            <button id="tear-stub-btn" class="w-full px-6 py-3.5 border-t border-dashed font-mono text-xs flex items-center justify-between transition-all cursor-pointer hover:bg-emerald-500/10" style="border-color: var(--accent-border); color: var(--accent);">
+              <span>✂ Tear pass to start a message</span>
+              <span id="stub-status">READY</span>
+            </button>
+          </div>
+
+          <div class="rounded-xl border p-4 font-mono text-xs space-y-1.5" style="background-color: var(--surface); border-color: var(--border); color: var(--muted);">
+            <p class="font-semibold" style="color: var(--text);">Quick Presets</p>
+            <div class="flex flex-wrap gap-2 pt-1">
+              <button data-preset="Freelance Project" class="preset-btn px-3 py-1 rounded-full border hover:border-emerald-400 cursor-pointer" style="border-color: var(--border);">Freelance</button>
+              <button data-preset="Collaboration" class="preset-btn px-3 py-1 rounded-full border hover:border-emerald-400 cursor-pointer" style="border-color: var(--border);">Collaborate</button>
+              <button data-preset="Internship / Scholarship" class="preset-btn px-3 py-1 rounded-full border hover:border-emerald-400 cursor-pointer" style="border-color: var(--border);">Internship</button>
+              <button data-preset="General" class="preset-btn px-3 py-1 rounded-full border hover:border-emerald-400 cursor-pointer" style="border-color: var(--border);">General</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: Message Form -->
+        <div class="lg:col-span-7">
+          <form id="contact-form" class="spotlight-card rounded-2xl p-6 sm:p-8 space-y-5">
+            <div class="grid sm:grid-cols-2 gap-4">
+              <div class="space-y-1.5">
+                <label for="sender-name" class="font-mono text-xs uppercase" style="color: var(--muted);">Your Name</label>
+                <input id="sender-name" name="name" type="text" required placeholder="Alex Tan" class="w-full px-4 py-2.5 rounded-xl border text-sm focus:outline-none focus:border-emerald-400" style="background-color: var(--surface-elevated); border-color: var(--border); color: var(--text);" />
+              </div>
+              <div class="space-y-1.5">
+                <label for="sender-email" class="font-mono text-xs uppercase" style="color: var(--muted);">Email Address</label>
+                <input id="sender-email" name="email" type="email" required placeholder="alex@example.com" class="w-full px-4 py-2.5 rounded-xl border text-sm focus:outline-none focus:border-emerald-400" style="background-color: var(--surface-elevated); border-color: var(--border); color: var(--text);" />
+              </div>
+            </div>
+
+            <div class="space-y-1.5">
+              <label for="inquiry-topic" class="font-mono text-xs uppercase" style="color: var(--muted);">Topic</label>
+              <select id="inquiry-topic" name="topic" class="w-full px-4 py-2.5 rounded-xl border text-sm focus:outline-none focus:border-emerald-400" style="background-color: var(--surface-elevated); border-color: var(--border); color: var(--text);">
+                <option value="Freelance Project">Freelance Project</option>
+                <option value="Collaboration">Collaboration</option>
+                <option value="Internship / Scholarship">Internship / Scholarship</option>
+                <option value="General">General</option>
+              </select>
+            </div>
+
+            <div class="space-y-1.5">
+              <div class="flex items-center justify-between">
+                <label for="sender-message" class="font-mono text-xs uppercase" style="color: var(--muted);">Message</label>
+                <span id="char-count" class="font-mono text-[11px]" style="color: var(--muted);">0 / 1000</span>
+              </div>
+              <textarea id="sender-message" name="message" rows="5" maxlength="1000" required placeholder="Tell me about your project, idea, or opportunity..." class="w-full px-4 py-3 rounded-xl border text-sm focus:outline-none focus:border-emerald-400 resize-y" style="background-color: var(--surface-elevated); border-color: var(--border); color: var(--text);"></textarea>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-between gap-4 pt-1">
+              <button type="submit" id="submit-btn" class="px-6 py-2.5 rounded-full text-sm font-medium text-zinc-950 transition-transform active:scale-95 cursor-pointer" style="background-color: var(--accent);">
+                Send Message →
+              </button>
+              <span id="form-status" class="font-mono text-xs" style="color: var(--muted);"></span>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="border-t py-8 px-4 sm:px-6 text-center font-mono text-xs" style="border-color: var(--border); color: var(--muted);">
+    <p>© 2026 Irfan Muhaimin · Built with HTML, Tailwind CSS &amp; Vanilla JS</p>
+  </footer>
+
+  <!-- Case Study Modal -->
+  <div id="project-modal" class="fixed inset-0 z-[90] hidden items-center justify-center p-4 bg-black/70 backdrop-blur-sm">
+    <div class="relative w-full max-w-2xl max-h-[88vh] overflow-y-auto rounded-2xl border p-6 sm:p-8 space-y-5 shadow-2xl" style="background-color: var(--surface); border-color: var(--border);">
+      <div class="flex items-start justify-between gap-4">
+        <div>
+          <p id="modal-category" class="font-mono text-xs uppercase" style="color: var(--accent);"></p>
+          <h3 id="modal-title" class="font-serif text-3xl sm:text-4xl mt-1"></h3>
+        </div>
+        <button id="close-modal" class="px-3 py-1 rounded-full border font-mono text-xs hover:border-emerald-400 cursor-pointer" style="border-color: var(--border);">✕</button>
+      </div>
+      <div id="modal-body" class="space-y-4 text-sm leading-relaxed" style="color: var(--muted);"></div>
+      <div id="modal-links" class="flex flex-wrap gap-3 pt-4 border-t" style="border-color: var(--border);"></div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="fixed bottom-6 right-6 z-[110] hidden px-4 py-2.5 rounded-xl border font-mono text-xs shadow-xl" style="background-color: var(--surface-elevated); border-color: var(--accent-border); color: var(--text);"></div>
+
+  <script>
+    // =========================================================================
+    // SITE_CONFIG — Edit your personal links & form key here.
+    // Leave any field as "" to keep it cleanly hidden on the public page.
+    // =========================================================================
+    const SITE_CONFIG = {
+      githubUrl: "https://github.com/irfanzamizi-prog",
+      publicEmail: "",          // e.g. "irfan@example.com"
+      linkedinUrl: "",          // e.g. "https://linkedin.com/in/your-handle"
+      fastworkUrl: "",          // e.g. "https://fastwork.my/user/your-handle"
+      resumeUrl: "",            // e.g. "https://example.com/resume.pdf"
+      web3formsAccessKey: "",   // Paste your Web3Forms Access Key to deliver emails live
+      formspreeEndpoint: ""     // Optional fallback: e.g. "https://formspree.io/f/xxxxxx"
+    };
+
+    const ROLES = [
+      "Full-Stack Developer",
+      "CS Student @ KPMIM",
+      "Cybersecurity & AI Enthusiast",
+      "MPP Spiritual EXCO"
+    ];
+
+    const PROJECTS = [
+      {
+        title: "SedarShield 2.0",
+        category: "security",
+        statusLabel: "Team Innovation Project · IUIC 2026",
+        summary: "Web-based cybersecurity assessment platform that inspects URLs and QR-extracted links using local dataset lookup and explainable rule-based analysis.",
+        overview: "Combines a local SQLite phishing lookup database with rule-based URL analysis to return Low, Moderate, or High risk assessments alongside clear explanations of warning indicators.",
+        problem: "Suspicious links appear in messages, QR codes, and promotions. Users need clear assessments explaining warning signs and limitations rather than opaque scores.",
+        myRole: "Backend development, Laravel application logic, rule-engine work, dataset integration, deployment work, and live-demo preparation in a four-member team.",
+        approach: "Laravel 12, PHP 8.2, SQLite, Composer, Git/GitHub, and Vercel deployment work. Includes URL/QR workflows and CSV batch evaluation.",
+        challenge: "One recorded engine revision passed 59/59 internal regression fixtures (historical internal test, not a real-world accuracy claim). Removed a screenshot-dependent step to keep assessments practical.",
+        stack: ["Laravel 12", "PHP 8.2", "SQLite", "Rule Engine", "Git"],
+        liveUrl: "https://sedarshield-my.vercel.app/",
+        repoUrl: ""
+      },
+      {
+        title: "KPMIM Companion App (\"Kimi\")",
+        category: "featured",
+        statusLabel: "In Development",
+        summary: "AI campus companion for KPMIM students featuring bilingual RAG over a college knowledge base and an agentic consultation booking system.",
+        overview: "Designed to help students get campus information and book consultations through a conversational interface backed by FastAPI and PostgreSQL.",
+        problem: "Campus information and consultation booking workflows are often scattered across different channels.",
+        myRole: "Backend architecture, authentication, RAG pipeline integration, and 5 booking endpoints with agentic tool use.",
+        approach: "FastAPI, PostgreSQL, Claude API, RAG, and FlutterFlow (planned frontend). Considered PDPA Malaysia compliance.",
+        challenge: "Structuring bilingual Malay/English knowledge retrieval and safe agentic booking tool execution.",
+        stack: ["FastAPI", "PostgreSQL", "Claude API", "RAG", "FlutterFlow"],
+        liveUrl: "",
+        repoUrl: ""
+      },
+      {
+        title: "SignSense",
+        category: "featured",
+        statusLabel: "v1 Prototype · In Progress",
+        summary: "Browser-based ASL/BSL sign language translator using webcam hand tracking and hold-to-commit translation via Claude API.",
+        overview: "Working v1 runs in the browser with webcam input, MediaPipe hand tracking, an ASL/BSL toggle, and translation via Claude API.",
+        problem: "Real-time communication between signers and non-signers needs accessible browser-based tools.",
+        myRole: "Solo developer targeting IMBOLDEN 2026.",
+        approach: "React, Vite, MediaPipe, Express, and Claude API. Planned expansion to multi-modal Hands + Face Mesh + Pose.",
+        challenge: "Balancing hold-to-commit detection stability with responsive translation latency.",
+        stack: ["React", "Vite", "MediaPipe", "Express", "Claude API"],
+        liveUrl: "",
+        repoUrl: ""
+      },
+      {
+        title: "RideFix",
+        category: "featured",
+        statusLabel: "Completed · July 2026",
+        summary: "Motorcycle service booking system with admin role middleware, IDOR protection on bookings, and Swagger API documentation.",
+        overview: "Final project for Web Programming (CSC1413) enabling structured motorcycle service booking and management.",
+        problem: "Manual workshop booking makes tracking service status and preventing unauthorized booking access harder.",
+        myRole: "Full-stack implementation, custom middleware, security checks, and API documentation.",
+        approach: "Laravel 12, PHP 8.2, Blade, Alpine.js, Tailwind CSS, MySQL, and L5-Swagger.",
+        challenge: "Enforcing role boundaries and preventing Insecure Direct Object Reference (IDOR) issues across booking routes.",
+        stack: ["Laravel 12", "PHP 8.2", "MySQL", "Tailwind CSS", "L5-Swagger"],
+        liveUrl: "",
+        repoUrl: "https://github.com/irfanzamizi-prog/ridefix"
+      },
+      {
+        title: "SolatTime",
+        category: "academic",
+        statusLabel: "Academic Project · Submitted",
+        summary: "JavaScript OOP prayer-time application with an Electron desktop demo integrated with Malaysia's e-Solat data source.",
+        overview: "Allows users to select a Malaysian prayer-time location or zone and view corresponding prayer-time details.",
+        problem: "Investigating how location selection and zone codes map cleanly to displayed e-Solat data.",
+        myRole: "JavaScript class-based structure, e-Solat integration work, Electron desktop packaging, and walkthrough documentation.",
+        approach: "JavaScript, HTML, Electron, and e-Solat data source integration.",
+        challenge: "Debugging mismatched location-to-zone data flows and explaining OOP design clearly during code walkthroughs.",
+        stack: ["JavaScript", "HTML", "Electron", "e-Solat"],
+        liveUrl: "",
+        repoUrl: ""
+      },
+      {
+        title: "Student Group Allocator",
+        category: "academic",
+        statusLabel: "Python Tool · Data Processing",
+        summary: "Python tool to organize students into groups from spreadsheet records using course identifiers derived from student IDs.",
+        overview: "Processes student names, courses, and unique IDs to output group allocations and reporting totals by course and gender.",
+        problem: "Manually sorting evolving spreadsheet formats and eligibility rules is error-prone.",
+        myRole: "Python scripting, adapting to updated ID-prefix course mapping, and formatting usable outputs.",
+        approach: "Python and spreadsheet-based data processing. Public demos use synthetic student records only.",
+        challenge: "Adapting logic when input formats changed to derive courses from the first three characters of student IDs.",
+        stack: ["Python", "Spreadsheet Processing"],
+        liveUrl: "",
+        repoUrl: ""
+      },
+      {
+        title: "STUDEAL",
+        category: "featured",
+        statusLabel: "Product Concept / MVP Direction",
+        summary: "Proposed hyper-local student discount radar and three-point plain-English Terms & Conditions checker for Malaysian students aged 16–30.",
+        overview: "Concept landing page exploring nearby campus deals, expiry countdowns, and concise T&C summaries.",
+        problem: "Students often miss discount deadlines or encounter restrictive conditions at checkout.",
+        myRole: "Concept design and single-page prototype direction.",
+        approach: "HTML, Tailwind CSS, and vanilla JavaScript. All sample deals are clearly marked as demo/sample listings.",
+        challenge: "Communicating realistic initial scope without overstating live merchant partnerships.",
+        stack: ["HTML", "Tailwind CSS", "JavaScript", "Concept"],
+        liveUrl: "",
+        repoUrl: ""
+      },
+      {
+        title: "Network Cabling Optimization",
+        category: "academic",
+        statusLabel: "Completed · Algorithm Final Project",
+        summary: "Python implementation of Kruskal's Algorithm with Union-Find computing a minimum spanning tree across 10 locations and 15 edges (total cost RM1,320).",
+        overview: "Algorithm Analysis & Design final project combining graph optimization with file-based CRUD.",
+        problem: "Minimizing total cabling cost while connecting all campus/branch locations.",
+        myRole: "Full implementation of Kruskal's Algorithm, Union-Find cycle detection, and CRUD interface.",
+        approach: "Python, Union-Find disjoint set, file-based CRUD.",
+        challenge: "Validating edge sorting and cycle prevention across 15 weighted edges.",
+        stack: ["Python", "Kruskal's MST", "Union-Find"],
+        liveUrl: "",
+        repoUrl: ""
+      },
+      {
+        title: "Vertex Integrated Technologies Network",
+        category: "academic",
+        statusLabel: "Completed · Cisco Packet Tracer",
+        summary: "Full network topology for 6 departments and 118 employees using /16 addressing, /26 VLAN subnets, and ACLs protecting the R&D server.",
+        overview: "Network & Data Communication project accompanied by a 24-page technical report.",
+        problem: "Segmenting multi-department traffic cleanly while restricting sensitive R&D server access.",
+        myRole: "Topology design, VLSM subnetting, ACL rules, and technical report.",
+        approach: "Cisco Packet Tracer, VLANs, /26 subnetting, ACLs.",
+        challenge: "Allocating non-overlapping subnets and verifying inter-VLAN ACL policies.",
+        stack: ["Cisco Packet Tracer", "VLANs", "Subnetting", "ACLs"],
+        liveUrl: "",
+        repoUrl: ""
+      },
+      {
+        title: "QRDrop & CiteMe",
+        category: "featured",
+        statusLabel: "Deployed on Vercel",
+        summary: "QRDrop (Next.js 14 + Supabase QR tool) and CiteMe (React citation generator) built as fast, focused web utilities.",
+        overview: "Two compact web utilities shipped to Vercel for everyday student and developer use.",
+        problem: "Creating quick, clutter-free tools for generating QR codes and formatted citations.",
+        myRole: "Design, frontend/backend development, and Vercel deployment.",
+        approach: "Next.js 14, Supabase, React, Tailwind CSS, Vercel.",
+        challenge: "Keeping interfaces minimal, fast, and easy to deploy.",
+        stack: ["Next.js 14", "Supabase", "React", "Vercel"],
+        liveUrl: "",
+        repoUrl: "https://github.com/irfanzamizi-prog"
+      }
+    ];
+
+    const OTHER_PROJECTS = [
+      "Product Search & Recommendation System (Hash Table + Merge Sort, CSC1443)",
+      "Bakery Store Inventory System (Python, CSV-based)",
+      "Parking Slot Reservation System (Python)",
+      "Hotel Booking System (Academic Project)",
+      "Azure Sands Resort Database (Database Design)",
+      "Parcel Management System (Full SAD Documentation)"
+    ];
+
+    const SKILLS_GROUPS = [
+      {
+        title: "Development Experience",
+        tags: ["Laravel", "PHP", "JavaScript", "Python", "HTML & CSS", "SQLite", "Git & GitHub", "Composer", "VS Code", "Electron"]
+      },
+      {
+        title: "Explored / Additional Exposure",
+        tags: ["FastAPI", "PostgreSQL", "MySQL", "Supabase", "REST APIs", "React", "Next.js", "Vite", "Tailwind CSS", "Alpine.js", "FlutterFlow", "Claude API", "RAG Concepts"]
+      },
+      {
+        title: "Cybersecurity & Networking",
+        tags: ["Phishing URL Analysis", "Rule-Based Detection", "Dataset Lookup", "Explainable Risk Indicators", "Batch Evaluation", "Linux", "Cisco Packet Tracer", "VLANs & ACLs"]
+      },
+      {
+        title: "Computer Science & Learning",
+        tags: ["Algorithm Analysis", "Data Structures", "OOP", "System Analysis & Design", "Machine Learning (Learning)", "Android Studio (Learning)", "Statistics"]
+      },
+      {
+        title: "Tools & Deployment",
+        tags: ["Vercel", "Railway / Render", "Git Bash", "Canva", "Adobe Apps", "Microsoft Office", "Basic Arduino"]
+      }
+    ];
+
+    const LEADERSHIP = [
+      {
+        role: "MPP Spiritual EXCO",
+        org: "Kolej Profesional MARA Indera Mahkota (KPMIM)",
+        detail: "Organizes Islamic programs and events, designs event posters, writes bilingual (Malay/English) content and emcee scripts. Helped plan MHS orientation for 348 students across 16 groups, Sambutan Maulidur Rasul KPMIM, and SMPP panel interviews."
+      },
+      {
+        role: "Founder",
+        org: "PastryLoka (Sole Proprietorship)",
+        detail: "Operated a small pastry business serving college students in Kuantan alongside Computer Science coursework."
+      },
+      {
+        role: "Freelance Developer",
+        org: "Fastwork & LinkedIn",
+        detail: "Taking on practical web development and software builds while pursuing diploma studies."
+      },
+      {
+        role: "MRSM Muadzam Shah Leadership (2020–2024)",
+        org: "Selected Highlights",
+        detail: "President, Robotics Club (2023–2024) · SRC Food & Health Bureau I (2023–2024) · Boy Scout Protocol Bureau (2023–2024) · Volleyball Club Committee (2023–2024) · SRC Special Task Bureau (2021–2022) · BADAR SKP & Multimedia Bureau (2020–2021)."
+      }
+    ];
+
+    const BEYOND_CODE = [
+      {
+        title: "Achievements",
+        detail: "Silver Award, Snapsavor Programming Contest. Participating in IMBOLDEN 2026 (SignSense) and IUIC UTHM 2026 (SedarShield 2.0)."
+      },
+      {
+        title: "Peer Teaching & Tech Communication",
+        detail: "Prepares explanations and tutoring material for diploma-level CS and math topics including graph theory and introductory group theory, using step-by-step English or Malay-English explanations."
+      },
+      {
+        title: "Scripts & Event Communication",
+        detail: "Formal and semiformal Malay scripting, paired emcee transitions, announcements, posters, and slides—including material for SUKIM 2026, KPMIM Real Talk 2026, and MPP events."
+      },
+      {
+        title: "Model UN & Interests",
+        detail: "Model UN position-paper preparation (UNHRC online censorship / civilian protection), robotics & LEGO SPIKE Prime exploration, hybrid acoustic guitar, and community volunteering."
+      }
+    ];
+
+    // Toast Helper
+    function showToast(msg) {
+      const toast = document.getElementById("toast");
+      toast.textContent = msg;
+      toast.classList.remove("hidden");
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => toast.classList.add("hidden"), 3200);
+    }
+
+    // Build Safe External/Email Link Buttons (hides empty placeholders)
+    function renderConfiguredLinks(containerId) {
+      const container = document.getElementById(containerId);
+      if (!container) return;
+      const items = [
+        { label: "GitHub ↗", url: SITE_CONFIG.githubUrl },
+        { label: "LinkedIn ↗", url: SITE_CONFIG.linkedinUrl },
+        { label: "Fastwork ↗", url: SITE_CONFIG.fastworkUrl },
+        { label: "Resume ↗", url: SITE_CONFIG.resumeUrl }
+      ].filter(i => i.url && i.url.trim() !== "");
+
+      if (SITE_CONFIG.publicEmail && SITE_CONFIG.publicEmail.trim() !== "") {
+        items.unshift({ label: `✉ ${SITE_CONFIG.publicEmail}`, url: `mailto:${SITE_CONFIG.publicEmail}` });
+      }
+
+      container.innerHTML = items.map(i => `
+        <a href="${i.url}" ${i.url.startsWith("http") ? 'target="_blank" rel="noopener noreferrer"' : ''} class="px-3.5 py-1.5 rounded-full border font-mono text-xs hover:border-emerald-400 transition-colors" style="background-color: var(--surface); border-color: var(--border);">
+          ${i.label}
+        </a>
+      `).join("");
+    }
+
+    // Render Projects
+    function renderProjects(filter = "all") {
+      const grid = document.getElementById("projects-grid");
+      const filtered = filter === "all" ? PROJECTS : PROJECTS.filter(p => p.category === filter);
+      grid.innerHTML = filtered.map((p, idx) => {
+        const realIdx = PROJECTS.indexOf(p);
+        return `
+          <article class="spotlight-card rounded-2xl p-6 flex flex-col justify-between gap-4">
+            <div class="space-y-3">
+              <div class="flex flex-wrap items-center justify-between gap-2 font-mono text-[11px]">
+                <span class="px-2.5 py-0.5 rounded-full border" style="border-color: var(--accent-border); color: var(--accent); background-color: var(--accent-soft);">${p.statusLabel}</span>
+              </div>
+              <h3 class="font-serif text-3xl">${p.title}</h3>
+              <p class="text-sm leading-relaxed" style="color: var(--muted);">${p.summary}</p>
+              <div class="flex flex-wrap gap-1.5 pt-1">
+                ${p.stack.map(t => `<span class="px-2 py-0.5 rounded-md border font-mono text-[11px]" style="background-color: var(--surface-elevated); border-color: var(--border);">${t}</span>`).join("")}
+              </div>
+            </div>
+            <div class="flex flex-wrap items-center gap-3 pt-4 border-t" style="border-color: var(--border);">
+              <button onclick="openProjectModal(${realIdx})" class="font-mono text-xs font-medium hover:underline cursor-pointer" style="color: var(--accent);">Read case study →</button>
+              ${p.liveUrl ? `<a href="${p.liveUrl}" target="_blank" rel="noopener noreferrer" class="font-mono text-xs hover:underline" style="color: var(--muted);">View project ↗</a>` : ""}
+              ${p.repoUrl ? `<a href="${p.repoUrl}" target="_blank" rel="noopener noreferrer" class="font-mono text-xs hover:underline" style="color: var(--muted);">View code ↗</a>` : ""}
+            </div>
+          </article>
+        `;
+      }).join("");
+      bindSpotlights();
+    }
+
+    // Modal
+    window.openProjectModal = function(idx) {
+      const p = PROJECTS[idx];
+      if (!p) return;
+      document.getElementById("modal-category").textContent = p.statusLabel;
+      document.getElementById("modal-title").textContent = p.title;
+      document.getElementById("modal-body").innerHTML = `
+        <div><strong class="block font-mono text-xs uppercase mb-1" style="color: var(--text);">Overview</strong>${p.overview}</div>
+        <div><strong class="block font-mono text-xs uppercase mb-1" style="color: var(--text);">Problem</strong>${p.problem}</div>
+        <div><strong class="block font-mono text-xs uppercase mb-1" style="color: var(--text);">My Role</strong>${p.myRole}</div>
+        <div><strong class="block font-mono text-xs uppercase mb-1" style="color: var(--text);">Approach &amp; Stack</strong>${p.approach}</div>
+        <div><strong class="block font-mono text-xs uppercase mb-1" style="color: var(--text);">Key Lesson / Note</strong>${p.challenge}</div>
+      `;
+      const links = document.getElementById("modal-links");
+      links.innerHTML = [
+        p.liveUrl ? `<a href="${p.liveUrl}" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-full text-xs font-medium text-zinc-950" style="background-color: var(--accent);">View project ↗</a>` : "",
+        p.repoUrl ? `<a href="${p.repoUrl}" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-full border font-mono text-xs" style="border-color: var(--border);">View code ↗</a>` : ""
+      ].join("") || `<span class="font-mono text-xs" style="color: var(--muted);">Links will be added once public.</span>`;
+
+      const modal = document.getElementById("project-modal");
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+    };
+
+    document.getElementById("close-modal").addEventListener("click", () => {
+      const modal = document.getElementById("project-modal");
+      modal.classList.add("hidden");
+      modal.classList.remove("flex");
+    });
+
+    document.getElementById("project-modal").addEventListener("click", (e) => {
+      if (e.target.id === "project-modal") {
+        e.target.classList.add("hidden");
+        e.target.classList.remove("flex");
+      }
+    });
+
+    // Spotlight Mouse Tracking
+    function bindSpotlights() {
+      document.querySelectorAll(".spotlight-card").forEach(card => {
+        card.onmousemove = e => {
+          const rect = card.getBoundingClientRect();
+          card.style.setProperty("--mouse-x", `${e.clientX - rect.left}px`);
+          card.style.setProperty("--mouse-y", `${e.clientY - rect.top}px`);
+        };
+      });
+    }
+
+    // Render Static Sections
+    renderConfiguredLinks("hero-links");
+    renderConfiguredLinks("contact-links");
+    renderProjects("all");
+
+    document.getElementById("other-projects-list").innerHTML = OTHER_PROJECTS.map(item => `
+      <div class="p-3 rounded-xl border text-xs leading-relaxed" style="background-color: var(--surface-elevated); border-color: var(--border);">${item}</div>
+    `).join("");
+
+    document.getElementById("skills-grid").innerHTML = SKILLS_GROUPS.map(g => `
+      <div class="spotlight-card rounded-2xl p-5 space-y-3">
+        <h3 class="font-mono text-xs uppercase tracking-wider" style="color: var(--accent);">${g.title}</h3>
+        <div class="flex flex-wrap gap-1.5">
+          ${g.tags.map(t => `<span class="px-2.5 py-1 rounded-lg border font-mono text-[11px]" style="background-color: var(--surface-elevated); border-color: var(--border);">${t}</span>`).join("")}
+        </div>
+      </div>
+    `).join("");
+
+    document.getElementById("leadership-list").innerHTML = LEADERSHIP.map(l => `
+      <div class="spotlight-card rounded-2xl p-5 space-y-1.5">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h3 class="font-medium text-base">${l.role}</h3>
+          <span class="font-mono text-[11px]" style="color: var(--accent);">${l.org}</span>
+        </div>
+        <p class="text-sm leading-relaxed" style="color: var(--muted);">${l.detail}</p>
+      </div>
+    `).join("");
+
+    document.getElementById("beyond-code-list").innerHTML = BEYOND_CODE.map(b => `
+      <div class="spotlight-card rounded-2xl p-5 space-y-1.5">
+        <h3 class="font-medium text-sm" style="color: var(--accent);">${b.title}</h3>
+        <p class="text-sm leading-relaxed" style="color: var(--muted);">${b.detail}</p>
+      </div>
+    `).join("");
+
+    bindSpotlights();
+
+    // Filters
+    document.querySelectorAll(".filter-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".filter-btn").forEach(b => {
+          b.style.backgroundColor = "var(--surface)";
+          b.style.color = "var(--text)";
+          b.style.borderColor = "var(--border)";
+        });
+        btn.style.backgroundColor = "var(--accent)";
+        btn.style.color = "#09090b";
+        btn.style.borderColor = "var(--accent)";
+        renderProjects(btn.dataset.filter);
+      });
+    });
+
+    // Theme Toggle
+    const htmlEl = document.documentElement;
+    document.getElementById("theme-toggle").addEventListener("click", () => {
+      const isLight = htmlEl.classList.toggle("light");
+      htmlEl.classList.toggle("dark", !isLight);
+      document.getElementById("theme-icon").textContent = isLight ? "☾" : "☀";
+      document.getElementById("theme-label").textContent = isLight ? "Dark" : "Light";
+    });
+
+    // Flip ID Pass
+    document.getElementById("id-pass-inner").addEventListener("click", function() {
+      this.classList.toggle("is-flipped");
+    });
+
+    // Cycling Roles
+    let roleIdx = 0;
+    const roleEl = document.getElementById("cycling-role");
+    setInterval(() => {
+      roleIdx = (roleIdx + 1) % ROLES.length;
+      roleEl.textContent = ROLES[roleIdx];
+    }, 2800);
+
+    // Tear-off Pass Stub
+    document.getElementById("tear-stub-btn").addEventListener("click", function() {
+      this.classList.add("stub-torn");
+      document.getElementById("stub-status").textContent = "TORN ✓";
+      document.getElementById("sender-name").focus();
+      showToast("Pass ready — write your message on the right!");
+    });
+
+    // Quick Presets
+    document.querySelectorAll(".preset-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.getElementById("inquiry-topic").value = btn.dataset.preset;
+        document.getElementById("sender-message").focus();
+        showToast(`Topic set to: ${btn.dataset.preset}`);
+      });
+    });
+
+    // Character Counter
+    const msgInput = document.getElementById("sender-message");
+    const charCount = document.getElementById("char-count");
+    msgInput.addEventListener("input", () => {
+      charCount.textContent = `${msgInput.value.length} / 1000`;
+    });
+
+    // Form Submission (Web3Forms -> Formspree -> Clipboard Preview Fallback)
+    document.getElementById("contact-form").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const status = document.getElementById("form-status");
+      const btn = document.getElementById("submit-btn");
+      const name = document.getElementById("sender-name").value.trim();
+      const email = document.getElementById("sender-email").value.trim();
+      const topic = document.getElementById("inquiry-topic").value;
+      const message = msgInput.value.trim();
+
+      btn.disabled = true;
+      btn.textContent = "Sending...";
+      status.textContent = "";
+
+      try {
+        if (SITE_CONFIG.web3formsAccessKey) {
+          const res = await fetch("https://api.web3forms.com/submit", {
+            method: "POST",
+            headers: { "Content-Type": "application/json", Accept: "application/json" },
+            body: JSON.stringify({
+              access_key: SITE_CONFIG.web3formsAccessKey,
+              subject: `[Portfolio] ${topic} from ${name}`,
+              name, email, topic, message
+            })
+          });
+          if (!res.ok) throw new Error("Web3Forms request failed");
+          status.textContent = "Sent! I will reply soon.";
+          showToast("Message delivered successfully!");
+          e.target.reset();
+          charCount.textContent = "0 / 1000";
+        } else if (SITE_CONFIG.formspreeEndpoint) {
+          const res = await fetch(SITE_CONFIG.formspreeEndpoint, {
+            method: "POST",
+            headers: { "Content-Type": "application/json", Accept: "application/json" },
+            body: JSON.stringify({ name, email, topic, message })
+          });
+          if (!res.ok) throw new Error("Formspree request failed");
+          status.textContent = "Sent! I will reply soon.";
+          showToast("Message delivered successfully!");
+          e.target.reset();
+          charCount.textContent = "0 / 1000";
+        } else {
+          const formatted = `Name: ${name}\nEmail: ${email}\nTopic: ${topic}\n\n${message}`;
+          if (navigator.clipboard) await navigator.clipboard.writeText(formatted);
+          status.textContent = "Draft copied! Add your Web3Forms key in SITE_CONFIG for live email.";
+          showToast("Message copied to clipboard (preview mode).");
+        }
+      } catch (err) {
+        status.textContent = "Could not send right now. Please try again later.";
+        showToast("Delivery error — check your form key or connection.");
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Send Message →";
+      }
+    });
+
+    // 3-Second Preloader
+    const preloader = document.getElementById("preloader");
+    const counterEl = document.getElementById("preloader-counter");
+    const barEl = document.getElementById("preloader-bar");
+    const wordEl = document.getElementById("preloader-word");
+    const logEl = document.getElementById("preloader-log");
+    const words = ["Build", "Analyze", "Design", "Ship"];
+    const logs = [
+      "initializing portfolio.env...",
+      "loading modules: [SedarShield, Kimi, SignSense]...",
+      "connecting github.com/irfanzamizi-prog...",
+      "status: ready_to_connect"
+    ];
+
+    let dismissed = false;
+    function dismissPreloader() {
+      if (dismissed) return;
+      dismissed = true;
+      preloader.classList.add("hidden-loader");
+      setTimeout(() => preloader.remove(), 600);
+    }
+
+    document.getElementById("skip-preloader").addEventListener("click", dismissPreloader);
+
+    let progress = 0;
+    const interval = setInterval(() => {
+      if (dismissed) { clearInterval(interval); return; }
+      progress += 4;
+      if (progress >= 100) {
+        progress = 100;
+        clearInterval(interval);
+        setTimeout(dismissPreloader, 260);
+      }
+      counterEl.textContent = String(progress).padStart(3, "0");
+      barEl.style.width = `${progress}%`;
+      const step = Math.min(Math.floor(progress / 25), 3);
+      wordEl.textContent = words[step];
+      logEl.textContent = logs[step];
+    }, 105);
+  </script>
+</body>
+</html>
